@@ -478,7 +478,18 @@ body.native .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .a-login-cards .mcard:nth-child(3){transform:translateY(10px)}
 .a-form{display:flex;flex-direction:column;gap:12px}
 .a-field{display:flex;flex-direction:column;gap:6px;font-size:.85rem;font-weight:600;color:var(--a-muted)}
-.a-field input{padding:14px;border-radius:12px;border:1px solid var(--a-line);background:var(--a-surface);color:var(--a-fg);font-size:1rem}
+.a-field input,.a-field select{padding:14px;border-radius:12px;border:1px solid var(--a-line);background:var(--a-surface);color:var(--a-fg);font-size:1rem;color-scheme:dark;min-width:0;width:100%;box-sizing:border-box;font-family:inherit}
+.oil-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.oil-big{font-size:1.25rem;line-height:1.2}
+.oil-bar{height:8px;border-radius:99px;background:var(--a-line);overflow:hidden}
+.oil-bar i{display:block;height:100%;border-radius:99px;background:#5fe0b0}
+.a-panel.oil.soon .oil-bar i{background:#f2c94c}.a-panel.oil.soon .oil-big{color:#f2c94c}
+.a-panel.oil.over .oil-bar i{background:#ff7a6b}.a-panel.oil.over .oil-big{color:#ff7a6b}.a-panel.oil.over{border-color:rgba(255,122,107,.45)}
+.oil-dates{display:flex;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--a-muted)}
+.oil-dates span{display:flex;flex-direction:column;gap:2px}.oil-dates span:last-child{text-align:right}
+.oil-dates b{color:var(--a-fg);font-size:.92rem}
+.oil-note{margin:0;font-size:.75rem;color:var(--a-muted)}
+.oil-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.oil-form .a-btn{grid-column:1/-1}
 .a-loginfoot{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .a-loginfoot a{color:var(--a-accent);font-weight:700}
 .a-seg{display:flex;border:1px solid var(--a-line);border-radius:10px;overflow:hidden;flex:none}
@@ -729,6 +740,9 @@ en:{
   navCards:"Cards", scrollHint:"Scroll to see every card", cardsCta:"Ready to pick yours?",
   tag_bronze:"Start getting more for your trade, and skip the service wait.", tag_silver:"More free service every year, with a car wash every visit.", tag_gold:"We come to you. Pickup, a courtesy car and 4 free oil changes.",
   navApp:"Phone app", appWelcome:"Log in to your loyalty card", tabCard:"My card", tabBook:"Book", tabVisits:"Visits", tabMe:"Profile",
+  oilTrack:"Oil change tracker", oilLast:"Last oil change", oilNext:"Next one due", oilDueIn:"Due in {n} days", oilDueSoon:"Due soon · {n} days left", oilDueToday:"Due today", oilOver:"Overdue by {n} days",
+  oilNone:"When was your last oil change?", oilNoneLead:"Enter the date and we'll tell you when the next one is due.", oilEvery:"Every", oilMonths:"{n} months", oilSave:"Save", oilEdit:"Update",
+  oilSaved:"Oil change date saved.", oilBook:"Book my oil change", oilAuto:"Updates by itself when the service desk finishes your oil change", oilDate:"Last oil change",
   tapFlip:"Tap the card to flip it", quickTitle2:"Book in one tap", nextAppt:"Next appointment", past:"Past visits", noPast:"No past visits yet.",
   admQuick:"Owner · Admin", adminHello:"Admin · {name}", tDash:"Dashboard", tMembers:"Members", tDesk:"Service desk", tDeskS:"Desk", tBooks:"Accounting", kSales:"Sales", kProfit:"Net profit", kActive:"Active members", kNew:"New members", vsPrev:"vs {m}", vsPrevTD:"vs {m} 1–{d}", chartTitle:"Sales by month", chartSub:"Memberships sold, before tax, last 12 months", tapBar:"Tap a bar to open that month.", mixTitle:"Members by card", renewTitle:"Renewals due in the next 30 days", renewLead:"{n} members to renew", seeList:"See list", ytdTitle:"{y} so far", memSearch:"Search name, vehicle or phone", all:"All", renewSoonF:"Renewing soon", memCount:"{n} members", renews:"Renews {d}", renewSoon:"Renews {d}", noMembers:"No members match.", showMore:"Show more", deskToday:"Today", deskIn:"Cars in", deskPick:"Pickups (14 days)", deskEmpty:"No appointments in the next 14 days.", booksExp:"Expenses", income:"Income", incNew:"New memberships", incRenew:"Renewals", incUp:"Upgrades", taxes:"Sales taxes", gst:"GST (5%)", qst:"QST (9.975%)", taxCredits:"Tax credits on expenses", taxRemit:"To remit", quarterTitle:"Q{q} {y} so far", expAuto:"Auto", perkOil:"Free oil changes", perkWash:"Free washes", perkPickup:"Pickups and courtesy cars", perkTrade:"Trade-in bonuses honored", fees:"Card processing fees (2.4%)", cat_marketing:"Marketing", cat_cards:"Card printing", cat_staff:"Staff", cat_software:"Software", cat_rent:"Rent", cat_other:"Other", addExp:"Add an expense", expCat:"Category", expAmt:"Amount before tax", expDate:"Date", expNote:"Note", expAdd:"Add expense", expAdded:"Expense added", expDeleted:"Expense deleted", expDelete:"Delete expense", expBad:"Enter an amount and a date.", earnedTitle:"Earned vs. paid up front", earned:"Earned this month", unearned:"Still owed in perks (unearned)", earnedLead:"Members pay for a full year up front, so each sale is earned 1/12 per month.", copyX:"Copy this month for Excel", copied:"Copied. Paste it into Excel or Google Sheets.", copyFail:"Couldn't copy on this device.", colType:"Type", amount:"Amount", booksNote:"Taxes, perk costs and fees are worked out automatically from sales, bookings and the expenses you add. Have an accountant check the year-end before filing.",
   calPrev:"Previous month", calNext:"Next month", todayIs:"Today: {d}", calToday:"Today", calMine:"Your appointment", calClosed:"Closed or full",
@@ -801,6 +815,9 @@ fr:{
   navCards:"Cartes", scrollHint:"Faites défiler pour voir chaque carte", cardsCta:"Prêt à choisir la vôtre?",
   tag_bronze:"Obtenez plus pour votre échange et passez l'attente au service.", tag_silver:"Plus d'entretien gratuit chaque année, et un lave-auto à chaque visite.", tag_gold:"On se déplace pour vous. Cueillette, véhicule de courtoisie et 4 changements d'huile gratuits.",
   navApp:"App mobile", appWelcome:"Connectez-vous à votre carte fidélité", tabCard:"Ma carte", tabBook:"Réserver", tabVisits:"Visites", tabMe:"Profil",
+  oilTrack:"Suivi du changement d'huile", oilLast:"Dernier changement", oilNext:"Prochain dû le", oilDueIn:"Dû dans {n} jours", oilDueSoon:"Bientôt dû · {n} jours restants", oilDueToday:"Dû aujourd'hui", oilOver:"En retard de {n} jours",
+  oilNone:"À quand remonte votre dernier changement d'huile?", oilNoneLead:"Entrez la date et on vous dira quand le prochain est dû.", oilEvery:"Aux", oilMonths:"{n} mois", oilSave:"Enregistrer", oilEdit:"Modifier",
+  oilSaved:"Date du changement d'huile enregistrée.", oilBook:"Réserver mon changement d'huile", oilAuto:"Se met à jour tout seul quand le comptoir du service termine votre changement d'huile", oilDate:"Dernier changement",
   tapFlip:"Touchez la carte pour la retourner", quickTitle2:"Réservez en un geste", nextAppt:"Prochain rendez-vous", past:"Visites passées", noPast:"Aucune visite passée.",
   admQuick:"Direction · Admin", adminHello:"Admin · {name}", tDash:"Tableau de bord", tMembers:"Membres", tDesk:"Comptoir du service", tDeskS:"Comptoir", tBooks:"Comptabilité", kSales:"Ventes", kProfit:"Profit net", kActive:"Membres actifs", kNew:"Nouveaux membres", vsPrev:"vs {m}", vsPrevTD:"vs 1–{d} {m}", chartTitle:"Ventes par mois", chartSub:"Adhésions vendues, avant taxes, 12 derniers mois", tapBar:"Touchez une barre pour ouvrir ce mois.", mixTitle:"Membres par carte", renewTitle:"Renouvellements dans les 30 prochains jours", renewLead:"{n} membres à renouveler", seeList:"Voir la liste", ytdTitle:"{y} à ce jour", memSearch:"Chercher un nom, un véhicule ou un téléphone", all:"Tous", renewSoonF:"Renouvellement proche", memCount:"{n} membres", renews:"Renouvelle le {d}", renewSoon:"Renouvelle le {d}", noMembers:"Aucun membre trouvé.", showMore:"Voir plus", deskToday:"Aujourd'hui", deskIn:"Véhicules arrivés", deskPick:"Cueillettes (14 jours)", deskEmpty:"Aucun rendez-vous dans les 14 prochains jours.", booksExp:"Dépenses", income:"Revenus", incNew:"Nouvelles adhésions", incRenew:"Renouvellements", incUp:"Surclassements", taxes:"Taxes de vente", gst:"TPS (5 %)", qst:"TVQ (9,975 %)", taxCredits:"Crédits de taxes sur les dépenses", taxRemit:"À remettre", quarterTitle:"T{q} {y} à ce jour", expAuto:"Auto", perkOil:"Changements d'huile gratuits", perkWash:"Lavages gratuits", perkPickup:"Cueillettes et véhicules de courtoisie", perkTrade:"Bonis d'échange honorés", fees:"Frais de paiement par carte (2,4 %)", cat_marketing:"Marketing", cat_cards:"Impression des cartes", cat_staff:"Personnel", cat_software:"Logiciels", cat_rent:"Loyer", cat_other:"Autre", addExp:"Ajouter une dépense", expCat:"Catégorie", expAmt:"Montant avant taxes", expDate:"Date", expNote:"Note", expAdd:"Ajouter la dépense", expAdded:"Dépense ajoutée", expDeleted:"Dépense supprimée", expDelete:"Supprimer la dépense", expBad:"Entrez un montant et une date.", earnedTitle:"Gagné vs payé d'avance", earned:"Gagné ce mois-ci", unearned:"Encore dû en avantages (non gagné)", earnedLead:"Les membres paient l'année d'avance, donc chaque vente est gagnée à 1/12 par mois.", copyX:"Copier ce mois pour Excel", copied:"Copié. Collez-le dans Excel ou Google Sheets.", copyFail:"Impossible de copier sur cet appareil.", colType:"Type", amount:"Montant", booksNote:"Les taxes, les coûts des avantages et les frais sont calculés automatiquement à partir des ventes, des rendez-vous et des dépenses ajoutées. Faites vérifier la fin d'année par un comptable avant de produire les déclarations.",
   calPrev:"Mois précédent", calNext:"Mois suivant", todayIs:"Aujourd'hui : {d}", calToday:"Aujourd'hui", calMine:"Votre rendez-vous", calClosed:"Fermé ou complet",
@@ -823,8 +840,8 @@ function workDay(n){let d=addDays(n);while(d.getDay()===0){d.setDate(d.getDate()
 function seed(){
   const since = iso(addDays(-120));
   const users = [
-    {email:"gold@demo.test",pass:"demo",first:"Marie",last:"Tremblay",phone:"555-0142",vehicle:"2024 RAV4 Hybrid",tier:"gold",since,no:"4417 2208 9031",oilUsed:1,cert:"GLD-7Q4K"},
-    {email:"silver@demo.test",pass:"demo",first:"Jordan",last:"Lee",phone:"555-0188",vehicle:"2022 Civic",tier:"silver",since,no:"4417 1156 2047",oilUsed:0,cert:"SLV-3M8P"},
+    {email:"gold@demo.test",pass:"demo",first:"Marie",last:"Tremblay",phone:"555-0142",vehicle:"2024 RAV4 Hybrid",tier:"gold",since,no:"4417 2208 9031",oilUsed:1,cert:"GLD-7Q4K",lastOil:iso(addDays(-165))},
+    {email:"silver@demo.test",pass:"demo",first:"Jordan",last:"Lee",phone:"555-0188",vehicle:"2022 Civic",tier:"silver",since,no:"4417 1156 2047",oilUsed:0,cert:"SLV-3M8P",lastOil:iso(addDays(-200))},
     {email:"bronze@demo.test",pass:"demo",first:"Alex",last:"Roy",phone:"555-0119",vehicle:"2021 F-150",tier:"bronze",since,no:"4417 0093 5512",oilUsed:0,cert:"BRZ-9T2W"}
   ];
   const b = (email,name,tier,svc,day,time,extras,status,vehicle)=>({id:Math.random().toString(36).slice(2,9),email,name,tier,svc,date:workDay(day),time,extras,status,vehicle});
@@ -1245,6 +1262,31 @@ const ACC={bronze:["#e3ab76","#2a1405"],silver:["#d6dee9","#10151d"],gold:["#f2c
 const initials=u=>(u.first[0]+(u.last[0]||"")).toUpperCase();
 function dateBox(isoStr){const [y,m,d]=isoStr.split("-").map(Number);const dt=new Date(y,m-1,d,12);return `<div class="a-date"><b>${d}</b><span>${dt.toLocaleDateString(loc(),{month:"short"})}</span></div>`}
 function ringSVG(a,b){const C=100.53;return `<svg class="a-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--a-line)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="var(--a-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(a/b*C).toFixed(1)} ${C}" transform="rotate(-90 20 20)"/></svg>`}
+/* Oil change tracker: last oil change (entered by the member, or set when the desk marks one done) + interval */
+function addMonthsIso(s,n){const [y,m,d]=s.split("-").map(Number);const dt=new Date(y,m-1+n,1,12);dt.setDate(Math.min(d,new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate()));return iso(dt)}
+function oilInfo(u){
+  const today=iso(addDays(0)),done=S.bookings.filter(b=>b.email===u.email&&b.svc==="oil"&&b.status==="done"&&b.date<=today).map(b=>b.date);
+  const last=[u.lastOil,...done].filter(Boolean).sort().pop()||null,every=u.oilEvery||6;
+  if(!last)return {last:null,every};
+  const next=addMonthsIso(last,every),day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d,12)};
+  const left=Math.round((day(next)-addDays(0))/864e5),total=Math.max(1,Math.round((day(next)-day(last))/864e5));
+  return {last,next,every,left,pct:Math.min(100,Math.max(0,(total-left)/total*100)),state:left<0?"over":left<=30?"soon":"ok"};
+}
+function oilPanel(u){
+  const o=oilInfo(u),ed=A.oilEdit||!o.last,long={year:"numeric",month:"short",day:"numeric"};
+  const form=`<div class="oil-form"><label class="a-field" for="oil-date">${esc(t("oilDate"))}<input id="oil-date" type="date" max="${iso(addDays(0))}" value="${o.last||""}"></label>
+    <label class="a-field" for="oil-every">${esc(t("oilEvery"))}<select id="oil-every">${[3,4,5,6,8,12].map(n=>`<option value="${n}" ${n===o.every?"selected":""}>${esc(t("oilMonths",{n}))}</option>`).join("")}</select></label>
+    <button class="a-btn" data-act="a-oilsave">${esc(t("oilSave"))}</button></div>`;
+  if(!o.last)return `<div class="a-panel oil"><span class="a-label">${esc(t("oilTrack"))}</span><b>${esc(t("oilNone"))}</b><p class="a-muted" style="margin:0">${esc(t("oilNoneLead"))}</p>${form}</div>`;
+  const head=o.state==="over"?t("oilOver",{n:-o.left}):o.left===0?t("oilDueToday"):o.state==="soon"?t("oilDueSoon",{n:o.left}):t("oilDueIn",{n:o.left});
+  return `<div class="a-panel oil ${o.state}"><div class="oil-head"><span class="a-label">${esc(t("oilTrack"))}</span>${ed?"":`<button class="a-link" data-act="a-oiledit">${esc(t("oilEdit"))}</button>`}</div>
+    <b class="oil-big">${esc(head)}</b>
+    <div class="oil-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(o.pct)}" aria-label="${esc(head)}"><i style="width:${o.pct.toFixed(1)}%"></i></div>
+    <div class="oil-dates"><span>${esc(t("oilLast"))}<b>${fmtDate(o.last,long)}</b></span><span>${esc(t("oilNext"))}<b>${fmtDate(o.next,long)}</b></span></div>
+    ${ed?form:`<p class="oil-note">${esc(t("oilAuto"))} · ${esc(t("oilEvery"))} ${esc(t("oilMonths",{n:o.every}))}</p>`}
+    ${o.state!=="ok"&&!ed?`<button class="a-btn" data-act="a-quickbook" data-svc="oil">${esc(t("oilBook"))}</button>`:""}</div>`;
+}
+function oilForm(){const d=$("#oil-date").value,n=Number($("#oil-every").value)||6;return d&&d<=iso(addDays(0))?{d,n}:null}
 function langSeg(){return `<div class="a-seg" role="group" aria-label="${esc(t("language"))}"><button data-lang="en" class="${S.lang==="en"?"on":""}">EN</button><button data-lang="fr" class="${S.lang==="fr"?"on":""}">FR</button></div>`}
 function apptRow(b,canCancel){
   const [y,m,d]=b.date.split("-").map(Number),wd=new Date(y,m-1,d,12).toLocaleDateString(loc(),{weekday:"long"});
@@ -1280,6 +1322,7 @@ function appCard(u){
       <div class="a-tile"><span class="a-label">${esc(t("statTrade"))}</span><b>${money(c.trade)}</b><small>${esc(u.cert)}</small></div>
       <div class="a-tile row">${c.oil?ringSVG(oilLeft,c.oil):""}<div style="min-width:0"><span class="a-label">${esc(t("statOil"))}</span><b>${c.oil?oilLeft+"/"+c.oil:"—"}</b></div></div>
     </div>
+    ${oilPanel(u)}
     ${nextHTML}
     <div class="a-sec"><span class="a-label">${esc(t("quickTitle2"))}</span><div class="a-actions">
       ${["oil","tires","inspection"].map(s=>`<button data-act="a-quickbook" data-svc="${s}">${SVC_IC[s]}<span>${esc(svcName(s))}</span>${s==="oil"&&oilLeft>0?`<em>${esc(t("free"))}</em>`:""}</button>`).join("")}
@@ -1381,10 +1424,12 @@ function viewApp(){
 }
 function appAction(a,el){
   const u=me();
-  if(a==="a-tab"){A.tab=el.dataset.tab;formErr="";renderApp(true);return}
+  if(a==="a-tab"){A.tab=el.dataset.tab;A.oilEdit=false;formErr="";renderApp(true);return}
   if(a==="a-quick"){S.current=el.dataset.email;save();A.tab="card";A.flipped=false;formErr="";renderApp(true);return}
   if(!u)return;
   if(a==="a-flip"){A.flipped=!A.flipped;el.classList.toggle("flipped",A.flipped);el.setAttribute("aria-pressed",A.flipped);return}
+  if(a==="a-oiledit"){A.oilEdit=true;renderApp();return}
+  if(a==="a-oilsave"){const f=oilForm();if(!f)return;u.lastOil=f.d;u.oilEvery=f.n;A.oilEdit=false;save();renderApp();toast(t("oilSaved"));return}
   if(a==="a-quickbook"){A.tab="book";A.bk.svc=el.dataset.svc;A.bk.pickup=!!el.dataset.pickup;A.bk.time=null;renderApp(true);return}
   if(a==="a-svc"){A.bk.svc=el.dataset.svc;renderApp();return}
   if(a==="a-day"){A.bk.date=el.dataset.date;A.bk.time=null;renderApp();return}
@@ -1744,7 +1789,7 @@ async function cancelReminders(bid){
 }
 /* Auto-update: the published site carries version.json; when it changes, the open app reloads itself.
    APP_VERSION is stamped by the build (elite-app/scripts/build-www.js); the demo/artifact copy skips this. */
-const APP_VERSION="20261123235303";
+const APP_VERSION="20261201175744";
 async function checkUpdate(manual){
   if(APP_VERSION.indexOf("__")===0){if(manual)toast(t("updLatest"));return}
   try{
@@ -1938,7 +1983,7 @@ function liveUser(p,m){
   const active=m&&m.status==="active";
   return {id:p.id,email:(p.email||"").toLowerCase(),first:p.first_name||"",last:p.last_name||"",phone:p.phone||"",vehicle:p.vehicle||"",role:p.role,
     tier:active?m.tier:null,pendingTier:m&&m.status==="pending"?m.tier:null,since:active?m.starts_on:null,ends:m?m.ends_on:null,
-    no:m?m.card_no:"",cert:m?m.cert:"",oilUsed:m?m.oil_used:0,
+    no:m?m.card_no:"",cert:m?m.cert:"",oilUsed:m?m.oil_used:0,lastOil:p.last_oil_on||null,oilEvery:p.oil_every_months||6,
     origTier:m&&m.orig_tier!==m.tier?m.orig_tier:undefined,upgradedOn:m&&m.upgraded_on||undefined};
 }
 function liveBooking(r,emailOf){
@@ -2011,6 +2056,7 @@ function liveClick(a,el){
   if(a==="quick"||a==="a-quick"||a==="reset")return true;
   if(a==="logout"||a==="a-logout"||a==="x-logout"){liveLogout();return true}
   if(a==="upgrade"||a==="a-upgrade"){toast(t("upgradeDesk"));return true}
+  if(a==="a-oilsave"){const f=oilForm();if(!f)return true;liveDo(async()=>{const r=await LV.sb.from("profiles").update({last_oil_on:f.d,oil_every_months:f.n}).eq("id",LV.uid);if(r.error)throw r.error},"oilSaved",()=>{A.oilEdit=false});return true}
   if(a==="live-req"){liveDo(()=>liveRpc("request_membership",{p_tier:el.dataset.tier}),"reqDone");return true}
   if(a==="x-activate"){liveDo(()=>liveRpc("activate_membership",{p_member:el.dataset.id}),"activated");return true}
   if(a==="x-expdel"){liveDo(async()=>{const r=await LV.sb.from("expenses").delete().eq("id",el.dataset.id);if(r.error)throw r.error},"expDeleted");return true}
