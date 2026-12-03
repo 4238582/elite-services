@@ -283,6 +283,11 @@ td.c{text-align:center}
 .card3d .back{transform:rotateY(180deg) translateZ(3px)}
 .card3d .layer{position:absolute;inset:0;border-radius:22px;background:var(--edge);transition:background .6s}
 .stage-shadow{position:absolute;left:50%;bottom:26px;width:62%;height:34px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);pointer-events:none}
+/* intro: a cinematic drop video plays once, then hands off to the live 3D card */
+.intro-vid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:none;height:auto;mix-blend-mode:screen;pointer-events:none;z-index:2;opacity:1;transition:opacity .7s ease}
+.intro-vid.out{opacity:0}
+.card3d,.stage-shadow{transition:opacity .5s ease}
+.stage.intro .card3d,.stage.intro .stage-shadow{opacity:0}
 .stage-ui{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .flipbtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#eef2f8;border-radius:99px;padding:7px 14px;font-weight:700;font-size:.85rem;cursor:pointer}
 .flipbtn:hover{border-color:rgba(255,255,255,.6)}
@@ -1172,6 +1177,25 @@ function initStage(){
     ST.faces.forEach(f=>{f.style.setProperty("--mx",mx);f.style.setProperty("--my",my)});
   }
   requestAnimationFrame(loop);
+  playIntro(st,c,reduced);
+}
+// The drop video ends on a frame that matches the Gold card's resting spot (card = 56% of the frame's width),
+// so we size it from the live card, play it once per visit, then cross-fade to the real floating card.
+function playIntro(st,c,reduced){
+  let seen=false;try{seen=sessionStorage.getItem("eliteIntro")==="1"}catch(_){}
+  if(reduced||seen||showTier!=="gold"||$("#showroom").hidden)return;
+  const v=document.createElement("video");
+  v.className="intro-vid";v.src="card-drop.mp4";v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";v.setAttribute("aria-hidden","true");
+  const size=()=>{v.style.width=(c.offsetWidth/0.56).toFixed(0)+"px"};size();
+  let done=false;
+  const finish=()=>{if(done)return;done=true;st.classList.remove("intro");v.classList.add("out");setTimeout(()=>v.remove(),800);removeEventListener("resize",size);try{sessionStorage.setItem("eliteIntro","1")}catch(_){}};
+  st.classList.add("intro");st.appendChild(v);addEventListener("resize",size);
+  v.addEventListener("timeupdate",()=>{if(v.duration&&v.currentTime>v.duration-0.45)finish()});
+  v.addEventListener("ended",finish);v.addEventListener("error",finish);
+  st.addEventListener("pointerdown",finish,{once:true});
+  document.addEventListener("click",e=>{if(e.target.closest(".sr-tiers button"))finish()},{capture:true});
+  setTimeout(()=>{if(v.paused||v.readyState<2)finish()},2500);
+  const p=v.play();if(p&&p.catch)p.catch(finish);
 }
 
 /* ---------- Cards page (#cards) ---------- */
@@ -1789,7 +1813,7 @@ async function cancelReminders(bid){
 }
 /* Auto-update: the published site carries version.json; when it changes, the open app reloads itself.
    APP_VERSION is stamped by the build (elite-app/scripts/build-www.js); the demo/artifact copy skips this. */
-const APP_VERSION="20261201175744";
+const APP_VERSION="20261203172341";
 async function checkUpdate(manual){
   if(APP_VERSION.indexOf("__")===0){if(manual)toast(t("updLatest"));return}
   try{
